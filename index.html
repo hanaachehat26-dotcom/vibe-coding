@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANAA | Développeuse Frontend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF1493 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .hero-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Décoration abstraite */
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF1493 100%);
+            border-radius: 50%;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        /* TYPOGRAPHIE */
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF1493 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* DESCRIPTION */
+        .description {
+            font-size: 1.2rem;
+            color: #444;
+            margin: 40px auto;
+            max-width: 600px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            border-left: 4px solid #8A2BE2;
+        }
+        
+        .highlight {
+            color: #8A2BE2;
+            font-weight: 600;
+        }
+        
+        /* PASSIONS */
+        .passions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .passions {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .passions {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .passion-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .passion-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .passion-icon {
+            font-size: 2.5rem;
+            color: #8A2BE2;
+            margin-bottom: 15px;
+            background: rgba(138, 43, 226, 0.1);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        
+        .passion-item:hover .passion-icon {
+            background: rgba(138, 43, 226, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .passion-text {
+            font-size: 1rem;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        /* BOUTON */
+        .btn-projects {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF1493 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-projects:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn-projects:active {
+            transform: translateY(-2px);
+        }
+        
+        /* FOOTER */
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+                padding: 20px;
+                margin: 30px auto;
+            }
+            
+            .hero-content {
+                padding: 40px 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .btn-projects {
+                padding: 16px 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content > * {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+        
+        .hero-title { animation-delay: 0.1s; }
+        .hero-subtitle { animation-delay: 0.3s; }
+        .passions { animation-delay: 0.5s; }
+        .description { animation-delay: 0.7s; }
+        .btn-projects { animation-delay: 0.9s; }
+        .footer { animation-delay: 1.1s; }
+    </style>
+</head>
+<body>
+    <!-- SECTION HÉROS -->
+    <section class="hero">
+        <div class="hero-content">
+            <!-- Titre principal -->
+            <h1 class="hero-title">HANAA</h1>
+            
+            <!-- Sous-titre -->
+            <h2 class="hero-subtitle">Développeuse Frontend Passionnée</h2>
+            
+            <!-- Passions avec icônes -->
+            <div class="passions">
+                <div class="passion-item">
+                    <div class="passion-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <p class="passion-text">Développement Web</p>
+                </div>
+                <div class="passion-item">
+                    <div class="passion-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <p class="passion-text">UI/UX Design</p>
+                </div>
+                <div class="passion-item">
+                    <div class="passion-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <p class="passion-text">Responsive Design</p>
+                </div>
+                <div class="passion-item">
+                    <div class="passion-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <p class="passion-text">Innovation</p>
+                </div>
+            </div>
+            
+            <!-- Description de l'objectif -->
+            <div class="description">
+                Passionnée par la création d'<span class="highlight">expériences digitales mémorables</span>, 
+                je me spécialise dans le développement frontend moderne avec <span class="highlight">React, Vue.js et CSS avancé</span>. 
+                Mon objectif est de transformer des idées créatives en <span class="highlight">interfaces performantes et accessibles</span> 
+                qui captivent les utilisateurs tout en respectant les meilleures pratiques du web.
+            </div>
+            
+            <!-- Bouton principal -->
+            <a href="#projects" class="btn-projects">
+                <i class="fas fa-eye"></i> Voir mes projets
+            </a>
+            
+            <!-- Pied de page -->
+            <div class="footer">
+                <p>© 2024 HANAA - Tous droits réservés</p>
+                <p><small>Développeuse Frontend | HTML5 • CSS3 • JavaScript • React</small></p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Interactivité du bouton
+        document.querySelector('.btn-projects').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Animation au clic
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+            
+            // Simulation de chargement
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Chargement...';
+            this.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.opacity = '1';
+                alert('🚀 Projets en cours de préparation ! Revenez bientôt.');
+            }, 1500);
+        });
+        
+        // Animation au scroll (si ajout de contenu)
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.style.transform = `translateY(${scrolled * 0.05}px)`;
+        });
+        
+        // Effet de parallaxe au chargement
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
